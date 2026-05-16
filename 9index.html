@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КиноПортал</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="script.js">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">КиноПортал</div>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#movies">Фильмы</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <button class="theme-btn" id="themeBtn">Тема</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <h1>Мир кино</h1>
+    <p>Красивый сайт с анимациями, интерактивными кнопками и динамическими фильмами.</p>
+    <a href="#movies" class="btn">Смотреть фильмы</a>
+  </div>
+</section>
+
+<section id="movies">
+  <div class="container">
+    <h2 class="title">Популярные фильмы</h2>
+
+    <div class="controls">
+      <input type="text" id="movieInput" placeholder="Введите название фильма">
+      <button class="btn" id="addMovie">Добавить фильм</button>
+    </div>
+
+    <div class="grid" id="moviesList">
+
+      <div class="card movie-card">
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1200&auto=format&fit=crop">
+        <div class="movie-content">
+          <h3>Интерстеллар</h3>
+          <p>Фантастическое путешествие через космос.</p>
+          <div class="rating">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="card movie-card">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1200&auto=format&fit=crop">
+        <div class="movie-content">
+          <h3>Дюна</h3>
+          <p>Эпическая история о борьбе за власть.</p>
+          <div class="rating">★★★★☆</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <h2 class="title">Отзывы</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Алексей</h3>
+        <p>Очень красивый сайт и плавные анимации.</p>
+      </div>
+
+      <div class="card">
+        <h3>Мария</h3>
+        <p>Понравились кнопки и фоновое изображение.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="title">Обратная связь</h2>
+
+    <form id="contactForm">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="email" id="email" placeholder="Ваш email" required>
+      <textarea placeholder="Ваше сообщение"></textarea>
+      <button class="btn" type="submit">Отправить</button>
+    </form>
+  </div>
+</section>
+<script>
+  const themeBtn = document.getElementById('themeBtn');
+
+  themeBtn.addEventListener('click',()=>{
+    document.body.classList.toggle('light');
+
+    if(document.body.classList.contains('light')){
+      localStorage.setItem('theme','light');
+    }else{
+      localStorage.setItem('theme','dark');
+    }
+  });
+
+  if(localStorage.getItem('theme') === 'light'){
+    document.body.classList.add('light');
+  }
+
+  const addMovie = document.getElementById('addMovie');
+  const movieInput = document.getElementById('movieInput');
+  const moviesList = document.getElementById('moviesList');
+
+  addMovie.addEventListener('click',()=>{
+
+    const movieName = movieInput.value.trim();
+
+    if(movieName === ''){
+      alert('Введите название фильма');
+      return;
+    }
+
+    const card = document.createElement('div');
+
+    card.className = 'card movie-card';
+
+    card.innerHTML = `
+      <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=1200&auto=format&fit=crop">
+      <div class="movie-content">
+        <h3>${movieName}</h3>
+        <p>Новый фильм добавлен пользователем.</p>
+        <div class="rating">★★★★☆</div>
+      </div>
+    `;
+
+    moviesList.appendChild(card);
+    movieInput.value = '';
+  });
+
+  const form = document.getElementById('contactForm');
+
+  form.addEventListener('submit',(e)=>{
+    e.preventDefault();
+
+    const email = document.getElementById('email').value;
+    const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if(!email.match(pattern)){
+      alert('Введите корректный email');
+      return;
+    }
+
+    alert('Сообщение отправлено успешно');
+    form.reset();
+  });
+</script>
+<footer>
+  <p>© 2026 КиноПортал</p>
+</footer>
+</body>
+</html>
